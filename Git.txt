@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pre-Operative Assessment Calculator</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        h1 {
+            text-align: center;
+            color: #1a365d;
+            margin-bottom: 30px;
+            font-size: 24px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 15px;
+        }
+        .section {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border-left: 4px solid #3182ce;
+        }
+        .section h2 {
+            margin-top: 0;
+            color: #2b6cb0;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        input[type="number"], select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+        .checkbox-group input {
+            margin-top: 5px;
+            margin-right: 12px;
+            transform: scale(1.2);
+        }
+        .checkbox-group label {
+            font-weight: normal;
+            cursor: pointer;
+        }
+        .result-box {
+            margin-top: 15px;
+            padding: 12px;
+            background: #ebf8ff;
+            border: 1px solid #bee3f8;
+            border-radius: 6px;
+            font-weight: 600;
+            color: #2b6cb0;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            color: #fff;
+            margin-left: 10px;
+        }
+        .bg-normal { background-color: #38a169; }
+        .bg-warning { background-color: #dd6b20; }
+        .bg-danger { background-color: #e53e3e; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Pre-Operative Assessment Suite</h1>
+
+    <!-- 1. BMI CALCULATOR -->
+    <div class="section" style="border-left-color: #3182ce;">
+        <h2>1. Body Mass Index (BMI)</h2>
+        <div class="form-group">
+            <label for="weight">Weight (kg)</label>
+            <input type="number" id="weight" value="70" step="0.1" oninput="calculateAll()">
+        </div>
+        <div class="form-group">
+            <label for="height">Height (cm)</label>
+            <input type="number" id="height" value="170" step="1" oninput="calculateAll()">
+        </div>
+        <div class="result-box" id="bmi-result">
+            BMI: --
+        </div>
+    </div>
+
+    <!-- 2. ASA GRADE -->
+    <div class="section" style="border-left-color: #319795;">
+        <h2>2. ASA Physical Status Classification</h2>
+        <div class="form-group">
+            <label for="asa">Select ASA Grade</label>
+            <select id="asa" onchange="calculateAll()">
+                <option value="ASA I">ASA I: A normal healthy patient</option>
+                <option value="ASA II">ASA II: A patient with mild systemic disease</option>
+                <option value="ASA III">ASA III: A patient with severe systemic disease</option>
+                <option value="ASA IV">ASA IV: A patient with severe systemic disease that is a constant threat to life</option>
+                <option value="ASA V">ASA V: A moribund patient who is not expected to survive without the operation</option>
+                <option value="ASA VI">ASA VI: A declared brain-dead patient whose organs are being removed for donor purposes</option>
+            </select>
+        </div>
+        <div class="result-box" id="asa-result" style="background: #e6fffa; border-color: #b2f5ea; color: #234e52;">
+            Selected: ASA I
+        </div>
+    </div>
+
+    <!-- 3. RCRI SCORE -->
+    <div class="section" style="border-left-color: #805ad5;">
+        <h2>3. Revised Cardiac Risk Index (RCRI / Lee's Criteria)</h2>
+        
+        <div class="checkbox-group">
+            <input type="checkbox" id="rcri1" onchange="calculateAll()">
+            <label for="rcri1">High-risk surgery (Intraperitoneal, intrathoracic, or suprainguinal vascular)</label>
+        </div>
+        <div class="checkbox-group">
+            <input type="checkbox" id="rcri2" onchange="calculateAll()">
+            <label for="rcri2">History of Ischemic Heart Disease (IHD, MI, positive stress test, angina, or prior PCI/CABG)</label>
+        </div>
+        <div class="checkbox-group">
+            <input type="checkbox" id="rcri3" onchange="calculateAll()">
+            <label for="rcri3">History of Congestive Heart Failure (CHF, pulmonary edema, or paroxysmal nocturnal dyspnea)</label>
+        </div>
+        <div class="checkbox-group">
+            <input type="checkbox" id="rcri4" onchange="calculateAll()">
+            <label for="rcri4">History of Cerebrovascular Disease (TIA or Stroke)</label>
+        </div>
+        <div class="checkbox-group">
+            <input type="checkbox" id="rcri5" onchange="calculateAll()">
+            <label for="rcri5">Pre-operative insulin therapy for Diabetes Mellitus</label>
+        </div>
+        <div class="checkbox-group">
+            <input type="checkbox" id="rcri6" onchange="calculateAll()">
+            <label for="rcri6">Pre-operative Serum Creatinine > 2.0 mg/dL (177 µmol/L)</label>
+        </div>
+
+        <div class="result-box" id="rcri-result" style="background: #faf5ff; border-color: #e9d8fd; color: #553c9a;">
+            RCRI Score: 0 | Class I (Risk: 0.4%)
+        </div>
+    </div>
+</div>
+
+<script>
+function calculateAll() {
+    // ---- 1. BMI Calculation ----
+    const weight = parseFloat(document.getElementById('weight').value);
+    const heightCm = parseFloat(document.getElementById('height').value);
+    const bmiResultDiv = document.getElementById('bmi-result');
+
+    if (weight > 0 && heightCm > 0) {
+        const heightM = heightCm / 100;
+        const bmi = weight / (heightM * heightM);
+        let category = "";
+        let badgeClass = "bg-normal";
+
+        if (bmi < 18.5) {
+            category = "Underweight";
+            badgeClass = "bg-warning";
+        } else if (bmi >= 18.5 && bmi < 25) {
+            category = "Normal Weight";
+            badgeClass = "bg-normal";
+        } else if (bmi >= 25 && bmi < 30) {
+            category = "Overweight";
+            badgeClass = "bg-warning";
+        } else {
+            category = "Obese";
+            badgeClass = "bg-danger";
+        }
+        bmiResultDiv.innerHTML = `BMI: ${bmi.toFixed(1)} kg/m² <span class="badge ${badgeClass}">${category}</span>`;
+    } else {
+        bmiResultDiv.innerHTML = "BMI: Please enter valid weight and height metrics.";
+    }
+
+    // ---- 2. ASA Output Display ----
+    const asaSelect = document.getElementById('asa');
+    const asaResultDiv = document.getElementById('asa-result');
+    asaResultDiv.innerHTML = `Current Classification: <strong>${asaSelect.value}</strong>`;
+
+    // ---- 3. RCRI Calculation ----
+    let rcriScore = 0;
+    for (let i = 1; i <= 6; i++) {
+        if (document.getElementById(`rcri${i}`).checked) {
+            rcriScore++;
+        }
+    }
+
+    let riskClass = "";
+    let complicationRate = "";
+    let rcriBadge = "bg-normal";
+
+    if (rcriScore === 0) {
+        riskClass = "Class I";
+        complicationRate = "0.4%";
+    } else if (rcriScore === 1) {
+        riskClass = "Class II";
+        complicationRate = "1.0%";
+        rcriBadge = "bg-warning";
+    } else if (rcriScore === 2) {
+        riskClass = "Class III";
+        complicationRate = "2.4%";
+        rcriBadge = "bg-danger";
+    } else {
+        riskClass = "Class IV";
+        complicationRate = "5.4%";
+        rcriBadge = "bg-danger";
+    }
+
+    const rcriResultDiv = document.getElementById('rcri-result');
+    rcriResultDiv.innerHTML = `RCRI Score: <strong>${rcriScore}</strong> / 6 | <strong>${riskClass}</strong> <span class="badge ${rcriBadge}">Est. Cardiac Risk: ${complicationRate}</span>`;
+}
+
+// Initial programmatic evaluation run on DOM load
+window.onload = calculateAll;
+</script>
+
+</body>
+</html>
